@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Adegas climatizadas sob medida com elegância e sofisticação. Projetos personalizados para valorizar sua coleção de vinhos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alfa Adegas Climatizadas</title>
+    <style>
+      /* Google Roboto font import */
+      @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+
+      /* Reset and base styles */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Roboto", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: #000000;
+        color: #fff;
+        line-height: 1.6;
+        font-weight: 400;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow-x: hidden;
+      }
+      .circle {
+  width: 100px;
+  height: 100px;
+  background-color: #3498db;
+  border-radius: 50%;
+  animation: moveCircle 5s infinite alternate;
+}
+
+@keyframes moveCircle {
+  0% {
+    transform: translateX(0);
+    background-color: #3498db;
+  }
+  50% {
+    transform: translateX(200px);
+    background-color: #e74c3c;
+  }
+  100% {
+    transform: translateX(0);
+    background-color: #3498db;
+  }
+}
+      a {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      /* Container to limit content width */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 0;
+      }
+
+      /* HEADER */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid #3a1a1a;
+        position: sticky;
+        top: 0;
+        background-color: #000;
+        z-index: 1000;
+        height: 60px;
+      }
+
+      /* Swapped sides: logo left, phone right */
+      .header-left,
+      .header-center,
+      .header-right {
+        display: flex;
+        align-items: center;
+      }
+      /* Logo on left with some left padding */
+      .header-left {
+        flex: 1;
+        padding-left: 1.5rem;
+        justify-content: flex-start;
+      }
+      /* Navigation buttons center with gap */
+      .header-center {
+        flex: 3;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      /* Phone icon on right with some right padding */
+      .header-right {
+        flex: 1;
+        justify-content: flex-end;
+        padding-right: 1.5rem;
+      }
+
+      /* Phone icon */
+      .phone-icon {
+        width: 28px;
+        height: 28px;
+        fill: #d4af37;
+        transition: fill 0.3s ease;
+        user-select: none;
+      }
+      .phone-icon:hover {
+        fill: #7b1120;
+        cursor: pointer;
+      }
+
+      /* Navigation buttons */
+      nav a {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #fff;
+        background: transparent;
+        transition: all 0.3s ease;
+        user-select: none;
+        position: relative;
+        border-bottom: 3px solid transparent;
+        transform-origin: center bottom;
+      }
+      nav a:hover,
+      nav a:focus {
+        color: #d4af37;
+        border-bottom-color: #d4af37;
+        background-color: transparent;
+        outline: none;
+        transform: scale(1.2);
+        z-index: 10;
+      }
+
+      /* Logo */
+      .logo {
+        height: 6rem;
+        width: 6rem;
+        cursor: pointer;
+        user-select: none;
+        filter: drop-shadow(0 0 1px #d4af37);
+        transition: filter 0.3s ease;
+        object-fit: contain;
+      }
+      .logo:hover {
+        filter: drop-shadow(0 0 3px #7b1120);
+      }
+
+      /* Hamburger button - hidden on desktop */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        width: 32px;
+        height: 24px;
+        cursor: pointer;
+        padding: 2px;
+        z-index: 1100;
+      }
+      .hamburger span {
+        height: 3px;
+        background: #d4af37;
+        margin: 3px 0;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      /* Section Titles */
+      section > h2 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #d4af37;
+        text-shadow: 0 0 8px #7b1120;
+      }
+      section > h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1rem;
+        color: #d4af37;
+      }
+
+      /* Sections */
+      section {
+        padding: 3rem 0 4rem;
+        border-bottom: 1px solid #3a1a1a;
+      }
+
+      /* HOME section */
+      #home {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: calc(100vh - 60px);
+        text-align: center;
+        background-image: url("./img/menu home.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #000;
+        color: white;
+      }
+      #home h1 {
+        font-size: 3.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #d4af37;
+        text-shadow: 0 0 12px #7b1120;
+      }
+      #home p {
+        font-size: 1.4rem;
+        max-width: 600px;
+        color: #ccc;
+        margin-bottom: 2rem;
+      }
+      #home .btn-primary {
+        background: white;
+        color: black;
+        padding: 0.75rem 2rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.3s ease, color 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 0 6px #d4af37aa;
+        user-select: none;
+      }
+      #home .btn-primary:hover,
+      #home .btn-primary:focus {
+        background: #d4af37;
+        color: #000;
+        outline: none;
+        box-shadow: 0 0 15px #d4af37;
+      }
+
+      /* About section with overlay */
+      #about {
+        max-width: 900px;
+        margin: 0 auto;
+        color: #eee;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        text-align: center;
+        padding: 3rem 1rem 4rem;
+        position: relative;
+        background-image: url("./img/sobrenós\ page.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: 8px;
+        box-shadow: 0 0 15px #7b1120aa;
+      }
+      #about::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 8px;
+        z-index: 0;
+      }
+      #about > div {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Projects Section */
+      #projects .projects-grid {
+      background-image: url("./img/Divulgação\ para\ eletricista\ simples\ story\ -\ 1.png");
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      #projects img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 0 6px #7b1120aa;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: block;
+      }
+      #projects img:hover,
+      #projects img:focus {
+        transform: scale(1.05);
+        box-shadow: 0 0 12px #d4af37cc;
+        outline: none;
+        z-index: 1;
+        position: relative;
+        border: 2px solid #d4af37;
+      }
+
+      /* Reviews Section */
+      #reviews .review-cards {
+        background-image: url("./img/Divulgação\ para\ eletricista\ simples\ story\ -\ 2.png");
+        
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+        padding: 0 1rem;
+      }
+      #reviews .card {
+        background-color: #111;
+        border: 2px solid #7b1120;
+        border-radius: 12px;
+        padding: 1.5rem;
+        width: 280px;
+        color: #eee;
+        box-shadow: 0 0 20px #7b1120aa;
+        transition: box-shadow 0.3s ease;
+        cursor: default;
+      }
+      #reviews .card:hover {
+        box-shadow: 0 0 30px #d4af37dd;
+      }
+      #reviews .card p {
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+      #reviews .card span {
+        font-weight: 700;
+        color: #d4af37;
+        text-align: right;
+        display: block;
+      }
+
+      /* Address Section */
+      #address {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: #ddd;
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      /* Quote Section */
+      #quote {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      #quote form {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      #quote label {
+        font-weight: 700;
+        text-align: left;
+        color: #d4af37;
+      }
+      #quote input[type="text"],
+      #quote input[type="email"],
+      #quote textarea {
+        font-family: "Roboto", sans-serif;
+        padding: 0.8rem;
+        border-radius: 6px;
+        border: 2px solid #7b1120;
+        background-color: #111;
+        color: #fff;
+        resize: vertical;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+      #quote input[type="text"]:focus,
+      #quote input[type="email"]:focus,
+      #quote textarea:focus {
+        outline: none;
+        border-color: #d4af37;
+        box-shadow: 0 0 10px #d4af37bb;
+      }
+      #quote textarea {
+        min-height: 100px;
+      }
+
+      #quote button {
+        background: white;
+        color: black;
+        font-weight: 700;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease;
+        box-shadow: 0 0 6px #d4af37aa;
+        user-select: none;
+      }
+      #quote button:hover,
+      #quote button:focus {
+        background: #d4af37;
+        color: #000;
+        outline: none;
+        box-shadow: 0 0 15px #d4af37;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: #000;
+        text-align: center;
+        padding: 1rem 0;
+        color: #d4af37;
+        font-weight: 700;
+        font-size: 1rem;
+        border-top: 1px solid #3a1a1a;
+        user-select: none;
+      }
+      footer div {
+        margin-bottom: 0.5rem;
+      }
+      footer a {
+        color: #d4af37;
+        margin: 0 0.7rem;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+      footer a:hover,
+      footer a:focus {
+        color: #7b1120;
+        outline: none;
+      }
+
+      /* Floating Button */
+      .floating-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #d4af37;
+        color: #000;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+        transition: background 0.3s ease;
+        z-index: 1100;
+      }
+      .floating-button:hover {
+        background-color: #7b1120;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        #projects .projects-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        #projects img {
+          height: 140px;
+        }
+      }
+      @media (max-width: 768px) {
+        header {
+          justify-content: space-between;
+          padding: 0.5rem 0.5rem;
+        }
+        .header-center {
+          gap: 0.8rem;
+          display: none;
+          position: fixed;
+          top: 60px;
+          left: 0;
+          right: 0;
+          background-color: #000;
+          flex-direction: column;
+          padding: 2rem 0;
+          z-index: 999;
+          border-top: 1px solid #3a1a1a;
+          max-height: calc(100vh - 60px);
+          overflow-y: auto;
+        }
+        .header-center.open {
+          display: flex;
+        }
+        nav a {
+          padding: 1rem 0;
+          font-size: 1.2rem;
+          border-bottom: 1px solid #3a1a1a;
+          width: 100%;
+          text-align: center;
+        }
+        nav a:hover,
+        nav a:focus {
+          transform: none;
+          color: #d4af37;
+          background-color: #1a0000;
+          border-bottom-color: #d4af37;
+        }
+        #projects .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        #projects img {
+          height: 120px;
+        }
+        #home h1 {
+          font-size: 2.5rem;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+      @media (max-width: 480px) {
+        #projects .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        #projects img {
+          height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-left" aria-label="Logo da empresa">
+        <img
+          src="img/Captura_de_tela_2025-05-26_125326-removebg-preview.png"
+          alt="Logo da empresa"
+          class="logo"
+          tabindex="0"
+        />
+      </div>
+
+      <div
+        class="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        role="button"
+        tabindex="0"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <nav class="header-center" aria-label="Navegação principal">
+        <a href="#home" tabindex="0">Home</a>
+        <a href="#about" tabindex="0">Sobre Nós</a>
+        <a href="#projects" tabindex="0">Projetos</a>
+        <a href="#reviews" tabindex="0">Avaliações</a>
+        <a href="#address" tabindex="0">Endereço</a>
+        <a href="#quote" tabindex="0">Solicite Orçamento</a>
+      </nav>
+
+      <div
+        class="header-right"
+        aria-label="Telefone da empresa"
+        role="img"
+        tabindex="0"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="phone-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.2.48 2.5.74 3.83.74a1 1 0 011 1v3.5a1 1 0 01-1 1C7.61 21.5 2.5 16.39 2.5 10a1 1 0 011-1h3.5a1 1 0 011 1c0 1.33.25 2.63.74 3.83a1 1 0 01-.12 1.11l-2.2 2.2z"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home" aria-label="Seção Home - Bem-vindo">
+      <h1>Alfa Adegas Climatizadas</h1>
+      <p>Elegância e sofisticação para as suas melhores garrafas.</p>
+      <button
+        class="btn-primary"
+        onclick="scrollToSection('quote')"
+        aria-label="Solicite o seu orçamento"
+      >
+        Solicite o seu orçamento
+      </button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" aria-label="Seção Sobre Nós">
+      <h2>Sobre Nós</h2>
+      <div>
+        <p>
+          Somos especialistas em adegas climatizadas sob medida, unindo
+          tecnologia, elegância e sofisticação para valorizar suas melhores
+          garrafas. Cada projeto é pensado para refletir o estilo e a
+          personalidade de nossos clientes, com soluções exclusivas que
+          transformam ambientes e destacam o prazer de colecionar e apreciar
+          bons vinhos. Contamos com uma equipe altamente qualificada,
+          acompanhando todas as etapas – do planejamento à instalação final.
+          Nosso compromisso é oferecer um atendimento personalizado, com suporte
+          completo antes, durante e após a entrega da sua adega. Seja para
+          residências, restaurantes ou espaços corporativos, entregamos mais do
+          que funcionalidade: entregamos experiência, conforto e um toque de
+          luxo para o seu espaço.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" aria-label="Seção Projetos">
+      <h2>Projetos</h2>
+      <div class="projects-grid" role="list">
+        <img
+          src="./img/img4.jpeg"
+          alt="Projeto 1"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="./img/img5.jpeg"
+          alt="Projeto 2"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="./img/img6.jpeg"
+          alt="Projeto 3"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="./img/img7.jpeg"
+          alt="Projeto 4"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="./img/img8.jpeg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="./img/img9.jpeg"
+          alt="Projeto 6"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="./img/WhatsApp Image 2025-06-07 at 01.50.39.jpeg"
+          alt="Projeto 7"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/WhatsApp Image 2025-06-07 at 01.50.40.jpeg"
+          alt="Projeto 8"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_6747.jpg"
+          alt="Projeto 9"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_6753.jpg"
+          alt="Projeto 10"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_6881.jpg"
+          alt="Projeto 11"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_6767.jpg "
+          alt="Projeto 12"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/8f36feed-4858-4239-98e7-b7f4e8d34604.JPG"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/fe5cf0ab-2f3c-4c31-ad73-23c33f858dba.JPG"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/WhatsApp Image 2025-06-07 at 01.50.41 (1).jpeg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/WhatsApp Image 2025-06-07 at 01.50.41.jpeg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_7109.jpg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_7117.jpg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_7126.jpg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+        <img
+          src="img/IMG_7129.jpg"
+          alt="Projeto 5"
+          role="listitem"
+          tabindex="0"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="reviews" aria-label="Seção Avaliações">
+      <h2>Avaliações</h2>
+      <div class="review-cards">
+        <div class="card" tabindex="0" aria-label="Avaliação de João">
+          <p>Excelente serviço e atendimento. Superou minhas expectativas!</p>
+          <span>– João Silva</span>
+        </div>
+        <div class="card" tabindex="0" aria-label="Avaliação de Maria">
+          <p>
+            Profissionais muito dedicados e comprometidos com o resultado final.
+          </p>
+          <span>– Maria Oliveira</span>
+        </div>
+        <div class="card" tabindex="0" aria-label="Avaliação de Pedro">
+          <p>Entrega dentro do prazo e qualidade impecável. Recomendo!</p>
+          <span>– Pedro Santos</span>
+        </div>
+        <div class="card" tabindex="0" aria-label="Avaliação de Ana">
+          <p>Equipe super atenciosa e pronta para ajudar em todas as etapas.</p>
+          <span>– Ana Costa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADDRESS SECTION -->
+    <section id="address" aria-label="Seção Endereço">
+      <h2>Endereço</h2>
+      <address>
+        Rua Freitas Guimarães, 432<br />
+        Cidade Lider, São Paulo, CEP 08280-380<br />
+        Email: alfaadegasclimatizadasltda@gmail.com
+      </address>
+    </section>
+
+    <!-- QUOTE REQUEST SECTION -->
+    <section id="quote" aria-label="Seção Solicite o seu orçamento">
+      <h2>Solicite o seu orçamento</h2>
+      <form
+        aria-label="Formulário para solicitar orçamento"
+        onsubmit="submitForm(event)"
+      >
+        <label for="name">Nome:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Seu nome"
+          required
+          autocomplete="name"
+        />
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="seu@email.com"
+          required
+          autocomplete="email"
+        />
+        <label for="project-details">Detalhes do Projeto:</label>
+        <textarea
+          id="project-details"
+          name="project-details"
+          placeholder="Descreva seu projeto"
+          required
+        ></textarea>
+        <button type="submit" aria-label="Enviar solicitação de orçamento">
+          Enviar
+        </button>
+      </form>
+    </section>
+
+    <!-- Floating Button to Quote -->
+    <button
+      class="floating-button"
+      aria-label="Solicite seu orçamento"
+      title="Solicite seu orçamento"
+      onclick="scrollToSection('quote')"
+    >
+      💬
+    </button>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <a
+          href="https://www.instagram.com/alfa.adegas?igsh=d3FibHEyaTQ0YmY0"
+          target="_blank"
+          aria-label="@alfaadegasclimatizadas"
+          >Instagram</a
+        >
+        <a
+          href="https://wa.me/11959272030"
+          target="_blank"
+          aria-label="WhatsApp"
+          >WhatsApp</a
+        >
+      </div>
+      <p>© 2025 - PHDev's</p>
+    </footer>
+
+    <script>
+      // Toggle navigation menu mobile
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".header-center");
+
+      function toggleMenu() {
+        hamburger.classList.toggle("active");
+        const expanded = hamburger.getAttribute("aria-expanded") === "true";
+        hamburger.setAttribute("aria-expanded", !expanded);
+        navMenu.classList.toggle("open");
+      }
+
+      hamburger.addEventListener("click", toggleMenu);
+      hamburger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMenu();
+        }
+      });
+
+      // Close menu when clicking a link (mobile)
+      document.querySelectorAll(".header-center a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (navMenu.classList.contains("open")) {
+            toggleMenu();
+          }
+        });
+      });
+
+      // Scroll smoothly to a section by id
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+        // Close mobile menu if open
+        if (navMenu.classList.contains("open")) {
+          toggleMenu();
+        }
+      }
+
+      // Form submission
+      function submitForm(event) {
+        event.preventDefault();
+        const name = event.target.name.value.trim();
+        alert(
+          "Obrigado pelo seu interesse, " +
+            name +
+            "! Sua solicitação foi recebida."
+        );
+        event.target.reset();
+        scrollToSection("home");
+      }
+
+      // Accessibility: allow hamburger toggle with Enter or Space key
+      hamburger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMenu();
+        }
+      });
+    </script>
+  </body>
+</html>
